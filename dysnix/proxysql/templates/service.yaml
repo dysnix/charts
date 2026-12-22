@@ -65,7 +65,7 @@ metadata:
     {{- if .Values.commonAnnotations }}
     {{- toYaml .Values.commonAnnotations | nindent 4 }}
     {{- end }}
-    {{- with .Values.service.annotations }}
+    {{- with .Values.proxysql_cluster.core.service.annotations }}
     {{- tpl (toYaml .) $ | nindent 4 }}
     {{- end }}
 spec:
