@@ -154,6 +154,15 @@ resources: {}
 ##     cpu: 100m
 ##     memory: 128Mi
 
+## Extra init containers, can be templated
+extraInitContainers: []
+
+## Extra volumeMounts for pritunl container, can be templated
+extraVolumeMounts: []
+
+## Extra volumes, can be templated
+extraVolumes: []
+
 nodeSelector: {}
 
 tolerations: []
