@@ -33,6 +33,9 @@ spec:
               mountPath: /etc/pritunl
             - name: configmap
               mountPath: /configmap
+        {{- with .Values.extraInitContainers }}
+        {{- tpl (toYaml .) $ | nindent 8 }}
+        {{- end }}
       containers:
         - name: pritunl
           securityContext:
@@ -71,6 +74,9 @@ spec:
             - name: log
               mountPath: /var/log
             {{- end }}
+            {{- with .Values.extraVolumeMounts }}
+            {{- tpl (toYaml .) $ | nindent 12 }}
+            {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
@@ -92,4 +98,7 @@ spec:
         {{- if .Values.logs.emptyDir }}
         - name: log
           emptyDir: {}
+        {{- end }}
+        {{- with .Values.extraVolumes }}
+        {{- tpl (toYaml .) $ | nindent 8 }}
         {{- end }}
