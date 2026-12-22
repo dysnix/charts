@@ -295,6 +295,8 @@ proxysql_cluster:
     service:
       # Override default core service name
       name:
+      # Annotations for the core service
+      annotations: {}
 
   satellite:
     # Select the Kubernetes Resource type for the Satellite nodes,
